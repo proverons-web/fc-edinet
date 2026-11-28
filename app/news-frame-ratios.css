@@ -39,3 +39,4 @@
 .newsLinkDialog label{display:grid;gap:4px;font-size:12px;font-weight:700}
 .newsLinkDialog>div{display:flex;gap:7px;flex-wrap:wrap}
 .newsLinkDialog [role="alert"]{margin:0;color:#a61b1b;font-size:12px}
+.articleShareHint{display:block;padding:5px 10px;color:#61758a;font-size:11px;line-height:1.4}

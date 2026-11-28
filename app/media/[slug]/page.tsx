@@ -12,6 +12,7 @@ import { dateLocale, publicText, type Locale } from "@/lib/i18n";
 import { getPublishedSitePageDesign } from "@/lib/page-design";
 import { heroLayerStyle, heroLayerVisible } from "@/lib/hero-builder";
 import { publicMetadata } from "@/lib/seo";
+import { SOCIAL_CARD_LAYOUT_VERSION } from "@/lib/social-preview";
 
 export const dynamic = "force-dynamic";
 type PageProps = { params: Promise<{ slug: string }> };
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: data.description || `${data.title} — FC Edineț`,
     path: `/media/${encodeURIComponent(slug)}`,
     locale,
-    image: `/media/${encodeURIComponent(slug)}/opengraph-image?v=${encodeURIComponent(data.updated_at || "1")}`,
+    image: `/media/${encodeURIComponent(slug)}/opengraph-image?v=${encodeURIComponent(data.updated_at || "1")}&layout=${SOCIAL_CARD_LAYOUT_VERSION}`,
     imageWidth: 1200,
     imageHeight: 630,
   });

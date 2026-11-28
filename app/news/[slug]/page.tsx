@@ -19,6 +19,7 @@ import { getPublishedSitePageDesign } from "@/lib/page-design";
 import { heroLayerStyle, heroLayerVisible } from "@/lib/hero-builder";
 import { newsCoverStyle } from "@/lib/news-cover";
 import { newsArticleJsonLd, publicMetadata } from "@/lib/seo";
+import { SOCIAL_CARD_LAYOUT_VERSION } from "@/lib/social-preview";
 
 export const dynamic = "force-dynamic";
 type PageProps = {
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     path: `/news/${encodeURIComponent(slug)}`,
     locale,
-    image: `/news/${encodeURIComponent(slug)}/opengraph-image?v=${encodeURIComponent(article.updated_at || article.published_at || "1")}`,
+    image: `/news/${encodeURIComponent(slug)}/opengraph-image?v=${encodeURIComponent(article.updated_at || article.published_at || "1")}&layout=${SOCIAL_CARD_LAYOUT_VERSION}`,
     imageWidth: 1200,
     imageHeight: 630,
     type: "article",

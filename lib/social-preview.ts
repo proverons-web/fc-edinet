@@ -1,5 +1,14 @@
 /** Shared, side-effect-free formatting rules for the public social cards. */
 export const SOCIAL_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+export const SOCIAL_CARD_LAYOUT_VERSION = "2";
+export const SOCIAL_PHOTO_FRAME = { width: 568, height: 510 } as const;
+
+export async function prepareSocialPhoto(bytes: Buffer): Promise<Buffer> {
+  const sharp = (await import("sharp")).default;
+  return sharp(bytes, {limitInputPixels:24_000_000})
+    .rotate().resize({...SOCIAL_PHOTO_FRAME,fit:"contain",background:"#092745"})
+    .flatten({background:"#092745"}).jpeg({quality:82}).toBuffer();
+}
 
 export function socialText(value: string | null | undefined, maxLength = 125): string {
   const text = (value || "")
@@ -51,16 +60,9 @@ export async function socialPhotoDataUrl(candidate: string | null | undefined): 
     if (Number(response.headers.get("content-length") || 0) > 6_000_000) return null;
     const bytes = await response.arrayBuffer();
     if (bytes.byteLength > 6_000_000 || bytes.byteLength === 0) return null;
-    // Satori / @vercel/og may not decode WebP data URIs. Our albums store
-    // WebP thumbnails, so convert these to JPEG before passing to ImageResponse.
-    if (type === "image/webp") {
-      const sharp = (await import("sharp")).default;
-      const jpeg = await sharp(Buffer.from(bytes), { limitInputPixels: 24_000_000 })
-        .rotate().resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
-        .jpeg({ quality: 82 }).toBuffer();
-      return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
-    }
-    return `data:${type};base64,${Buffer.from(bytes).toString("base64")}`;
+    // Normalize every format to the exact safe frame before rendering; no crop.
+    const jpeg = await prepareSocialPhoto(Buffer.from(bytes));
+    return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
   } catch { return null; }
 }
 

@@ -10,8 +10,8 @@ export default function ArticleShareButton({ slug, title, locale }: { slug: stri
   const wrapRef = useRef<HTMLDivElement>(null);
   const firstRef = useRef<HTMLButtonElement>(null);
   const t = locale === "ro"
-    ? { share: "Distribuie", copy: "Copiază linkul", copied: "Link copiat", close: "Închide" }
-    : { share: "Поделиться", copy: "Копировать ссылку", copied: "Ссылка скопирована", close: "Закрыть" };
+    ? { share: "Distribuie", copy: "Copiază linkul", copied: "Link copiat", close: "Închide", system: "Alte aplicații", facebookHint: "După apariția previzualizării, poți șterge adresa din textul postării dacă Facebook păstrează cardul." }
+    : { share: "Поделиться", copy: "Копировать ссылку", copied: "Ссылка скопирована", close: "Закрыть", system: "Другие приложения", facebookHint: "Когда карточка загрузится, можно удалить адрес из текста поста, если Facebook сохраняет карточку." };
 
   function shareUrl() { return `${window.location.origin}/news/${encodeURIComponent(slug)}`; }
 
@@ -51,11 +51,13 @@ export default function ArticleShareButton({ slug, title, locale }: { slug: stri
   }
 
   return <div className="articleShare" ref={wrapRef}>
-    <button type="button" className="articleShareMain" onClick={() => void nativeShare()} aria-expanded={open} aria-controls={menuId} aria-haspopup="menu">↗ <span>{t.share}</span></button>
+    <button type="button" className="articleShareMain" onClick={() => setOpen(v=>!v)} aria-expanded={open} aria-controls={menuId} aria-haspopup="menu">↗ <span>{t.share}</span></button>
     {open && <div className="articleShareMenu" id={menuId} role="menu" aria-label={t.share}>
       <button ref={firstRef} role="menuitem" type="button" onClick={() => openShare("telegram")}>Telegram</button>
       <button role="menuitem" type="button" onClick={() => openShare("whatsapp")}>WhatsApp</button>
       <button role="menuitem" type="button" onClick={() => openShare("facebook")}>Facebook</button>
+      <small className="articleShareHint">{t.facebookHint}</small>
+      {typeof navigator !== "undefined" && typeof navigator.share === "function" && <button role="menuitem" type="button" onClick={() => void nativeShare()}>{t.system}</button>}
       <button role="menuitem" type="button" onClick={() => void copyLink()}>{copied ? t.copied : t.copy}</button>
       <button role="menuitem" type="button" className="articleShareClose" onClick={() => setOpen(false)}>{t.close}</button>
       <span className="srOnly" aria-live="polite">{copied ? t.copied : ""}</span>
