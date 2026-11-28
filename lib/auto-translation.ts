@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { namedLinkDestinations } from "./news-links.ts";
 
 export type TranslationFields = Record<string, string | null | undefined>;
 
@@ -169,6 +170,7 @@ export async function translateRuToRo(
         instructions: [
           "Translate official football-club website content from Russian into natural Romanian used in Moldova.",
           "Preserve meaning, paragraph breaks, dates, scores, numbers, URLs and formatting.",
+          "Preserve named links in the format [label](URL): translate only the label, keep the destination and link syntax exactly unchanged.",
           "Do not translate club names, team names, player names, sponsor names, usernames, URLs or technical identifiers unless a standard Romanian form is obvious.",
           "Use professional sports/editorial Romanian, not literal word-for-word phrasing.",
           "Do not add facts, commentary, headings or explanations that are not present in the source.",
@@ -267,6 +269,10 @@ export async function translateRuToRo(
           requestId,
         });
         return { ok: false, error: diagnostic.message, diagnostic };
+      }
+      if (JSON.stringify(namedLinkDestinations(normalized[key] ?? "")) !== JSON.stringify(namedLinkDestinations(value))) {
+        const diagnostic = makeDiagnostic({model,httpStatus:response.status,errorType:"invalid_response",errorCode:"changed_news_links",message:"Перевод изменил адрес или формат ссылки; сохранён ручной перевод.",requestId});
+        return {ok:false,error:diagnostic.message,diagnostic};
       }
       values[key] = value.trim();
     }

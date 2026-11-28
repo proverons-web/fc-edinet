@@ -5,6 +5,7 @@ import PublicImage from "@/app/components/PublicImage";
 import { notFound } from "next/navigation";
 import NewsCard, { formatNewsDate } from "@/app/components/NewsCard";
 import NewsComments from "@/app/components/NewsComments";
+import NewsLinkedText from "@/app/components/NewsLinkedText";
 import PageHeroShell from "@/app/components/PageHeroShell";
 import PublicBreadcrumbs from "@/app/components/PublicBreadcrumbs";
 import PublicBackLink from "@/app/components/PublicBackLink";
@@ -146,7 +147,7 @@ export default async function NewsArticlePage({ params, searchParams }: PageProp
     </PageHeroShell>
     <div className="container articleLayout articleEditorialLayout"><div className="articleMain">
       {article.cover_image_url ? <div className="articleCoverFrame"><PublicImage className="articleCover newsCoverManaged" src={article.cover_image_url} alt={title} style={newsCoverStyle(article)} width={1280} height={850} sizes="(max-width: 767px) 100vw, (max-width: 1200px) 75vw, 920px" eager /><span>{category}</span></div> : <div className="articleCoverFallback">FC EDINEȚ</div>}
-      <div className="articleContent">{paragraphs.length ? paragraphs.map((p, i) => <p key={i}>{p}</p>) : <p>{text.emptyText}</p>}</div>
+      <div className="articleContent">{paragraphs.length ? paragraphs.map((p, i) => <p key={i}><NewsLinkedText text={p}/></p>) : <p>{text.emptyText}</p>}</div>
     </div><aside className="articleAside"><div className="articleInfoBox articleEditorialInfo"><b>{articleInfoLabel}</b>
       <small>{text.category}</small><strong>{category}</strong><small>{text.published}</small><strong>{formatNewsDate(article.published_at, locale)}</strong>{showUpdated && <><small>{updatedLabel}</small><strong>{formatNewsDate(article.updated_at || article.published_at, locale)}</strong></>}<small>{readingLabel}</small><strong>{readingValue}</strong><small>{text.author.toUpperCase()}</small><strong>{article.author_name || "FC Edineț"}</strong>
     </div><ArticleShareButton slug={article.slug} title={title} locale={locale} /></aside></div>

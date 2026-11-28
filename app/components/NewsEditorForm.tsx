@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import NewsWorkflowPanel from "@/app/components/NewsWorkflowPanel";
 import NewsFramePreviews from "@/app/components/NewsFramePreviews";
+import NewsLinkEditor from "@/app/components/NewsLinkEditor";
 import {
   saveNews,
   type NewsFormState,
@@ -230,12 +231,12 @@ export default function NewsEditorForm({
 
           <div className="fieldGroup">
             <label htmlFor="content">Полный текст</label>
-            <textarea
+            <NewsLinkEditor
               id="content"
               name="content"
               rows={18}
               value={content}
-              onChange={(event) => setContent(event.target.value)}
+              onChange={(value)=>{setContent(value);setDirty(true);}}
               placeholder={"Первый абзац.\n\nВторой абзац.\n\nТретий абзац."}
               required
             />
@@ -256,7 +257,7 @@ export default function NewsEditorForm({
             </div>
             <div className="fieldGroup">
               <label htmlFor="content_ro">Text complet</label>
-              <textarea id="content_ro" name="content_ro" rows={14} value={contentRo} onChange={(event) => setContentRo(event.target.value)} />
+              <NewsLinkEditor id="content_ro" name="content_ro" rows={14} value={contentRo} onChange={(value)=>{setContentRo(value);setDirty(true);}} onLinkChange={()=>setRoLocked(true)} />
               <label className="checkRow compact autoTranslationLock">
                 <input
                   type="checkbox"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import NewsLinkedText from "./NewsLinkedText";
 
 type PreviewLanguage = "ru" | "ro";
 type PreviewDevice = "desktop" | "mobile";
@@ -107,7 +108,7 @@ export default function NewsWorkflowPanel({
               ) : <span>FC EDINEȚ · Без обложки</span>}
             </div>
             <div className="newsWorkflowPreviewText">
-              {paragraphs.length ? paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>) : <p>Текст появится здесь после заполнения редактора.</p>}
+              {paragraphs.length ? paragraphs.map((paragraph, index) => <p key={index}><NewsLinkedText text={paragraph}/></p>) : <p>Текст появится здесь после заполнения редактора.</p>}
             </div>
           </div>
           <small>Локальная проверка содержания и пропорций. Точное оформление публичной страницы зависит от её настроек дизайна. Предпросмотр не создаёт публикацию.</small>
