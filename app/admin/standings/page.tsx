@@ -1,5 +1,7 @@
 import Link from "next/link";
 import StandingsAdminForm from "@/app/components/StandingsAdminForm";
+import StandingsNotesAdmin from "@/app/components/StandingsNotesAdmin";
+import {STANDINGS_NOTE_FIELDS,type StandingNote} from "@/lib/standings-notes";
 import { requireEditor } from "@/lib/editorial";
 import type {
   ClubTeam,
@@ -74,6 +76,7 @@ export default async function AdminStandingsPage({
     .eq("competition_id", competition.id);
 
   const standings = (standingsData ?? []) as unknown as StandingEntry[];
+  const {data:notes,error:notesError}=await supabase.from('standings_notes').select(STANDINGS_NOTE_FIELDS).eq('competition_id',competition.id).order('sort_order').order('id');
 
   return (
     <main className="adminPage">
@@ -117,6 +120,7 @@ export default async function AdminStandingsPage({
             teams={teams}
             standings={standings}
           />
+          <StandingsNotesAdmin key={competition.id} competitionId={String(competition.id)} notes={(notes??[]) as StandingNote[]} unavailable={Boolean(notesError)}/>
         </div>
       </section>
     </main>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import StandingsTable from "@/app/components/StandingsTable";
+import StandingsNotes from "@/app/components/StandingsNotes";
+import {STANDINGS_NOTE_FIELDS,type StandingNote} from "@/lib/standings-notes";
 import PageHeroShell from "@/app/components/PageHeroShell";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Competition, StandingEntry } from "@/lib/types";
@@ -24,6 +26,10 @@ const cachedPublicStandings = unstable_cache(async (competitionId: Competition["
   if (result.error) throw new Error("Public standings unavailable");
   return result;
 }, ["fce-public-standings-cost-v1"], { revalidate: 120, tags: ["fce-public-standings"] });
+const cachedPublicNotes=unstable_cache(async(competitionId:Competition['id'])=>{
+ const {data,error}=await createPublicClient().from('standings_notes').select(STANDINGS_NOTE_FIELDS).eq('competition_id',competitionId).order('sort_order').order('id');
+ if(error)throw new Error('Standings notes unavailable');return (data??[]) as StandingNote[];
+},['fce-public-standings-notes-v1'],{revalidate:120,tags:['fce-public-standings-notes']});
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -45,9 +51,11 @@ export default async function StandingsPage({ searchParams }: PageProps) {
   const requested = Array.isArray(params.competition) ? params.competition[0] : params.competition;
   const competition = competitions.find((item) => String(item.id) === String(requested ?? "")) ?? competitions[0];
   let standings: StandingEntry[] = [];
+  let notes: StandingNote[]=[];
   if (competition) {
-    const { data } = await cachedPublicStandings(competition.id).catch(() => readPublicStandings(competition.id));
+    const [{data},noteRows]=await Promise.all([cachedPublicStandings(competition.id).catch(() => readPublicStandings(competition.id)),cachedPublicNotes(competition.id).catch(()=>[] as StandingNote[])]);
     standings = (data ?? []) as unknown as StandingEntry[];
+    notes=noteRows;
   }
   const sortedStandings = sortStandings(standings);
   const clubStanding = sortedStandings.find((entry) => entry.team?.is_club) ?? null;
@@ -87,6 +95,6 @@ export default async function StandingsPage({ searchParams }: PageProps) {
       </div>
       <div className="standingsTopThree"><span>{spotlightText.leaders}</span><div>{sortedStandings.slice(0,3).map((entry,index)=><article key={entry.id} className={entry.team?.is_club ? "is-club" : ""}><b>{index+1}</b>{entry.team?.logo_url ? <img src={entry.team.logo_url} alt=""/> : entry.team?.is_club ? <img src="/brand/fc-edinet-crest.png" alt=""/> : <i>{(entry.team?.short_name || entry.team?.name || "FC").slice(0,3).toUpperCase()}</i>}<strong>{entry.team?.short_name || entry.team?.name}</strong><em>{entry.points} {spotlightText.ptsShort}</em></article>)}</div></div>
     </section>}
-    {standings.length ? <StandingsTable entries={standings} locale={locale}/> : <div className="adminEmpty">{text.empty}</div>}</div></section>
+    {standings.length ? <StandingsTable entries={standings} locale={locale}/> : <div className="adminEmpty">{text.empty}</div>}<StandingsNotes notes={notes} locale={locale}/></div></section>
   </main>;
 }
