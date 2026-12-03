@@ -1,4 +1,5 @@
 "use client";
+import { publicAsset } from "@/lib/public-asset";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -98,7 +99,7 @@ export default function MediaGallery({ photos, albumTitle, text }: { photos: Med
         onClick={() => { lastOpener.current = index; setActiveIndex(index); }}
         aria-label={`${text.openPhoto} ${index + 1}`}
       >
-        <img src={photo.thumb_url} alt={photo.caption || `${albumTitle} — ${index + 1}`} loading="lazy" decoding="async" />
+        <img src={publicAsset(photo.thumb_url)} alt={photo.caption || `${albumTitle} — ${index + 1}`} loading="lazy" decoding="async" />
         <span className="mediaPhotoHover"><b>{text.open}</b><small>{index + 1} / {photos.length}</small></span>
       </button>)}
     </div>
@@ -110,7 +111,7 @@ export default function MediaGallery({ photos, albumTitle, text }: { photos: Med
       </header>
       <div className="mediaViewer2305Stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <div className="mediaViewer2305Canvas">
-          <img key={active.id} src={active.image_url} alt={active.caption || albumTitle} decoding="async" />
+          <img key={active.id} src={publicAsset(active.image_url)} alt={active.caption || albumTitle} decoding="async" />
         </div>
         {photos.length > 1 && <>
           <button className="mediaViewer2305Nav isPrevious" type="button" aria-label={text.previousPhoto} onClick={previous}>‹</button>
@@ -134,7 +135,7 @@ export default function MediaGallery({ photos, albumTitle, text }: { photos: Med
           aria-current={index === activeIndex ? "true" : undefined}
           aria-label={`${text.openPhoto} ${index + 1}`}
           onClick={() => setActiveIndex(index)}
-        ><img src={photo.thumb_url} alt="" loading="lazy" /></button>)}
+        ><img src={publicAsset(photo.thumb_url)} alt="" loading="lazy" /></button>)}
       </div>}
     </div>}
   </>;

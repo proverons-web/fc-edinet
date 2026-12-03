@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import NewsCoverImage from "./NewsCoverImage";
@@ -53,7 +54,7 @@ export default function PublicImage({
   }
   if (isOptimizablePublicImage(src) && !isPreparedAlbumThumbnail(src)) {
     return <Image
-      src={src}
+      src={publicAsset(src)}
       alt={alt}
       width={width}
       height={height}
@@ -68,7 +69,7 @@ export default function PublicImage({
   // Native fallback for externally hosted pictures (newsrooms sometimes embed
   // image URLs outside the club's Supabase project).
   return <img
-    src={src}
+    src={publicAsset(src)}
     alt={alt}
     width={width}
     height={height}

@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { HISTORY_COPY, historyDate, historyEventHref, historyText, safeHistorySource, type ClubHistoryEvent } from "@/lib/club-history";
@@ -26,7 +27,7 @@ export default function HistoryEventCard({ event, locale, season, hall, showYear
           {source && <a href={source} target="_blank" rel="noopener noreferrer">{copy.source} ↗</a>}
         </div>
       </div>
-      {event.image_url && <Link className="clubTimelineImage" href={historyEventHref(event.id)} aria-label={`${copy.details}: ${title}`}><img src={event.image_url} alt={title} loading="lazy"/></Link>}
+      {event.image_url && <Link className="clubTimelineImage" href={historyEventHref(event.id)} aria-label={`${copy.details}: ${title}`}><img src={publicAsset(event.image_url)} alt={title} loading="lazy"/></Link>}
     </div>
   </article>;
 }

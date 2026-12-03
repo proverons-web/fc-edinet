@@ -1,4 +1,5 @@
 "use client";
+import { publicAsset } from "@/lib/public-asset";
 
 import Link from "next/link";
 import type { ClubMatch } from "@/lib/types";
@@ -63,7 +64,7 @@ export default function FormMatchDots({ matches, locale }: Props) {
               </span>
               <span className="fcV215FormPopoverTeams">
                 <span className="fcV215FormPopoverTeam">
-                  {homeLogo ? <img src={homeLogo} alt="" /> : <i>{teamName(match.home, locale).slice(0, 3).toUpperCase()}</i>}
+                  {homeLogo ? <img src={publicAsset(homeLogo)} alt="" /> : <i>{teamName(match.home, locale).slice(0, 3).toUpperCase()}</i>}
                   <strong>{teamName(match.home, locale)}</strong>
                   <small>{clubIsHome ? (locale === "ro" ? "ACASĂ" : "ДОМА") : (locale === "ro" ? "GAZDE" : "ХОЗЯЕВА")}</small>
                 </span>
@@ -73,7 +74,7 @@ export default function FormMatchDots({ matches, locale }: Props) {
                   <em>{resultText}</em>
                 </span>
                 <span className="fcV215FormPopoverTeam">
-                  {awayLogo ? <img src={awayLogo} alt="" /> : <i>{teamName(match.away, locale).slice(0, 3).toUpperCase()}</i>}
+                  {awayLogo ? <img src={publicAsset(awayLogo)} alt="" /> : <i>{teamName(match.away, locale).slice(0, 3).toUpperCase()}</i>}
                   <strong>{teamName(match.away, locale)}</strong>
                   <small>{!clubIsHome ? (locale === "ro" ? "DEPLASARE" : "В ГОСТЯХ") : (locale === "ro" ? "OASPEȚI" : "ГОСТИ")}</small>
                 </span>

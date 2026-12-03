@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import PageHeroShell from "@/app/components/PageHeroShell";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -666,7 +667,7 @@ export default async function StatisticsPage({ searchParams }: PageProps) {
           {featuredLeader && !statisticsError && (
             <Link href={`/team/${featuredLeader.player.slug}`} className="statisticsFeaturedPlayer">
               <div className="statisticsFeaturedPlayerMedia">
-                {featuredLeader.player.photo_url ? <img src={featuredLeader.player.photo_url} alt=""/> : <div className="statisticsFeaturedPlayerFallback">{featuredLeader.player.shirt_number ?? "FCE"}</div>}
+                {featuredLeader.player.photo_url ? <img src={publicAsset(featuredLeader.player.photo_url)} alt=""/> : <div className="statisticsFeaturedPlayerFallback">{featuredLeader.player.shirt_number ?? "FCE"}</div>}
                 <span className="statisticsFeaturedNumber">{featuredLeader.player.shirt_number ?? ""}</span>
               </div>
               <div className="statisticsFeaturedPlayerBody">
@@ -740,7 +741,7 @@ export default async function StatisticsPage({ searchParams }: PageProps) {
                           <td>
                             <Link className="teamStatisticsPlayer" href={`/team/${row.player.slug}`}>
                               {row.player.photo_url ? (
-                                <img src={row.player.photo_url} alt="" />
+                                <img src={publicAsset(row.player.photo_url)} alt="" />
                               ) : (
                                 <span>{row.player.shirt_number ?? "FCE"}</span>
                               )}
@@ -788,7 +789,7 @@ export default async function StatisticsPage({ searchParams }: PageProps) {
                           <span className="teamStatisticsMobileRank">{index + 1}</span>
                           <Link className="teamStatisticsMobilePlayer" href={`/team/${row.player.slug}`}>
                             {row.player.photo_url ? (
-                              <img src={row.player.photo_url} alt="" />
+                              <img src={publicAsset(row.player.photo_url)} alt="" />
                             ) : (
                               <span className="teamStatisticsMobileAvatar">{row.player.shirt_number ?? "FCE"}</span>
                             )}
@@ -958,7 +959,7 @@ function Leaderboard({
           {rows.map((row, index) => (
             <Link key={row.player.id} href={`/team/${row.player.slug}`} className="teamStatisticsLeaderboardRow">
               <b>{index + 1}</b>
-              {row.player.photo_url ? <img src={row.player.photo_url} alt="" /> : <span className="teamStatisticsLeaderboardAvatar">{row.player.shirt_number ?? "FCE"}</span>}
+              {row.player.photo_url ? <img src={publicAsset(row.player.photo_url)} alt="" /> : <span className="teamStatisticsLeaderboardAvatar">{row.player.shirt_number ?? "FCE"}</span>}
               <span className="teamStatisticsLeaderboardName">
                 <strong>{row.player.first_name} {row.player.last_name}</strong>
                 <small>#{row.player.shirt_number ?? "—"}</small>

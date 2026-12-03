@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ClubSectionShell from "@/app/components/ClubSectionShell";
@@ -140,7 +141,7 @@ export default async function ClubSeasonDetailPage({ params, searchParams }: Par
           const outcome = clubArchiveOutcome(match);
           return <Link href={`/matches/${match.id}`} className="clubSeasonMatch" key={match.id}>
             <div className="clubSeasonMatchMeta"><time dateTime={match.kickoff}>{archiveDate(match.kickoff, locale)}</time><span>{match.competition?.name ?? "FC Edineț"}{match.round ? ` · ${match.round}` : ""}</span></div>
-            <div className="clubSeasonMatchTeams"><span className={match.home?.is_club ? "isClub" : ""}>{match.home?.logo_url && <img src={match.home.logo_url} alt="" loading="lazy"/>}{match.home?.name ?? "—"}</span><div className="clubSeasonResult"><b>{match.home_score === null || match.away_score === null ? "— : —" : `${match.home_score} : ${match.away_score}`}</b>{cupResultDetail(match,locale) && <small className="cupResultDetail">{cupResultDetail(match,locale)}</small>}</div><span className={match.away?.is_club ? "isClub" : ""}>{match.away?.logo_url && <img src={match.away.logo_url} alt="" loading="lazy"/>}{match.away?.name ?? "—"}</span></div>
+            <div className="clubSeasonMatchTeams"><span className={match.home?.is_club ? "isClub" : ""}>{match.home?.logo_url && <img src={publicAsset(match.home.logo_url)} alt="" loading="lazy"/>}{match.home?.name ?? "—"}</span><div className="clubSeasonResult"><b>{match.home_score === null || match.away_score === null ? "— : —" : `${match.home_score} : ${match.away_score}`}</b>{cupResultDetail(match,locale) && <small className="cupResultDetail">{cupResultDetail(match,locale)}</small>}</div><span className={match.away?.is_club ? "isClub" : ""}>{match.away?.logo_url && <img src={publicAsset(match.away.logo_url)} alt="" loading="lazy"/>}{match.away?.name ?? "—"}</span></div>
             <div className="clubSeasonMatchEnd">{outcome && <span className={`clubSeasonOutcome ${outcome}`}>{outcome === "win" ? label("П", "V") : outcome === "draw" ? label("Н", "E") : label("Пр", "Î")}</span>}<span className="clubSeasonMatchArrow" aria-hidden="true">→</span></div>
           </Link>;
         })}</div> : <div className="clubSeasonNotice">{label("Завершённые матчи не найдены для выбранного турнира.", "Nu există meciuri încheiate pentru competiția selectată.")}</div>}

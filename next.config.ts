@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/media-cache/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400" }] },
       { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=3600, must-revalidate" }] },
     ];
   },

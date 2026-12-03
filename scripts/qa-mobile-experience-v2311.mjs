@@ -73,7 +73,7 @@ check('Archive thumbnails use optimized responsive lazy image delivery', () => {
   assert.match(media, /import PublicImage from/);
   assert.match(media, /<PublicImage src=\{p\.image_url\}/);
   assert.match(media, /sizes="\(max-width: 767px\) 100vw/);
-  assert.match(media, /<img src=\{photos\[active\]\.image_url\}/);
+  assert.match(media, /<img src=\{publicAsset\(photos\[active\]\.image_url\)\}/);
 });
 check('YouTube thumbnail occupies a 16:9 intrinsic rectangle', () => {
   assert.match(youtube, /width=\{640\}/);

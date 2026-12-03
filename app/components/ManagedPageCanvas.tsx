@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import YouTubePlayer from "@/app/components/YouTubePlayer";
 import { videoKindLabel } from "@/lib/media-video";
@@ -84,7 +85,7 @@ function MediaAlbums({ section, albums, locale }: { section: ProPageLayoutConfig
     <SectionHeading eyebrow={text.photo} title={text.albums} align={section.align}/>
     {albums.length ? <div className={`proCardGrid proMediaAlbums proAlbums-${section.variant}`}>
       {albums.map((album, index) => <Link data-media-card data-media-kind="albums" data-media-search={`${album.title} ${album.description || ""} ${album.location || ""}`} href={`/media/${album.slug}`} className={`proMediaAlbumCard${index === 0 ? " isLeadAlbum" : ""}${section.variant === "featured" && index === 0 ? " isFeatured" : ""}`} key={album.id}>
-        <div className="proMediaAlbumImage">{album.cover_image_url ? <img src={album.cover_image_url} alt={album.title} loading="lazy" decoding="async"/> : <span>FC EDINEȚ</span>}<div className="proMediaShade"/></div>
+        <div className="proMediaAlbumImage">{album.cover_image_url ? <img src={publicAsset(album.cover_image_url)} alt={album.title} loading="lazy" decoding="async"/> : <span>FC EDINEȚ</span>}<div className="proMediaShade"/></div>
         <div className="proMediaAlbumIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
         <div className="proMediaAlbumCopy">
           <div className="proMediaAlbumMeta"><span>{formatDate(album.event_date, locale)}</span>{album.location && <span>{album.location}</span>}</div>
@@ -134,7 +135,7 @@ function PartnersGrid({ section, partners, locale }: { section: ProPageLayoutCon
 }
 
 function PartnerCard({ partner, locale, variant }: { partner: Partner; locale: Locale; variant: string }) {
-  const body = <><div className="proPartnerLogo"><img src={partner.logo_url} alt={partner.name} loading="lazy" decoding="async"/></div><div className="proPartnerCopy"><strong>{partner.name}</strong>{variant !== "logos" && localized(partner.description, partner.description_ro, locale) && <p>{localized(partner.description, partner.description_ro, locale)}</p>}{partner.website_url && variant !== "logos" && <span>{publicText[locale].partners.openSite} ↗</span>}</div></>;
+  const body = <><div className="proPartnerLogo"><img src={publicAsset(partner.logo_url)} alt={partner.name} loading="lazy" decoding="async"/></div><div className="proPartnerCopy"><strong>{partner.name}</strong>{variant !== "logos" && localized(partner.description, partner.description_ro, locale) && <p>{localized(partner.description, partner.description_ro, locale)}</p>}{partner.website_url && variant !== "logos" && <span>{publicText[locale].partners.openSite} ↗</span>}</div></>;
   const className = `proPartnerCard proPartnerCard-${partner.partner_level}`;
   return partner.website_url ? <a className={className} href={partner.website_url} target="_blank" rel="noopener noreferrer">{body}</a> : <article className={className}>{body}</article>;
 }

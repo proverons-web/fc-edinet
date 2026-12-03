@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ClubSectionShell from "@/app/components/ClubSectionShell";
@@ -59,7 +60,7 @@ export default async function HallEntryPage({ params, searchParams }: DetailProp
           <article>
             <header className="hallV2DetailHero">
               <div className={`hallV2DetailPortrait${entry.entry_type === "squad" ? " isSquad" : ""}`}>
-                <img src={entry.photo_url || "/brand/fc-edinet-crest.png"}
+                <img src={publicAsset(entry.photo_url || "/brand/fc-edinet-crest.png")}
                   className={entry.photo_url ? undefined : "hallV2Crest"} alt={name} />
               </div>
               <div className="hallV2DetailIntro">

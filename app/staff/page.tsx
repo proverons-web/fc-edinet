@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import PageHeroShell from "@/app/components/PageHeroShell";
 import OnSiteEditorAction from "@/app/components/OnSiteEditorAction";
 import { canCurrentUserEdit } from "@/lib/public-editor-role";
@@ -74,7 +75,7 @@ export default async function StaffPage() {
             <div className="teamStaffGrid">{rows.map((member) => <article className="teamStaffCard" key={member.id}>
               <div className="teamStaffPortrait">
                 {member.photo_url
-                  ? <img src={member.photo_url} alt={`${member.first_name} ${member.last_name}`} loading="lazy" decoding="async" />
+                  ? <img src={publicAsset(member.photo_url)} alt={`${member.first_name} ${member.last_name}`} loading="lazy" decoding="async" />
                   : <img src="/brand/fc-edinet-crest.png" alt="FC Edineț" className="isCrest" />}
               </div>
               <div className="teamStaffCopy">

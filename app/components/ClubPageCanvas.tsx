@@ -1,4 +1,5 @@
 "use client";
+import { publicAsset } from "@/lib/public-asset";
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
@@ -146,7 +147,7 @@ export default function ClubPageCanvas({
             </ManualFrame>
             <ManualFrame section={section} elementKey="stadium-image" breakpoint={breakpoint} builderMode={builderMode} selected={selected} onSelect={selectElement} onChange={patchFrame} image>
               <div className="clubStadiumImage clubBuilderManualImage" style={{...imageFocusCssVariables(section),"--stadium-radius":`${section.image_radius ?? 28}px`,"--stadium-fit":section.image_fit ?? "cover"} as CSSProperties}>
-                {profile?.stadium_image_url ? <img src={profile.stadium_image_url} alt={stadiumName}/> : <span>{text.stadiumPhoto}</span>}
+                {profile?.stadium_image_url ? <img src={publicAsset(profile.stadium_image_url)} alt={stadiumName}/> : <span>{text.stadiumPhoto}</span>}
                 <PhotoFocusDrag builderMode={builderMode} active={selected?.sectionKey==="stadium"&&selected.elementKey==="stadium-image"} focus={section.image_focus?.[breakpoint]??{x:50,y:52}} onChange={(next)=>patchImageFocus("stadium",next)}/>
               </div>
             </ManualFrame>
@@ -189,7 +190,7 @@ export default function ClubPageCanvas({
         return <section {...common} className={`${common.className} clubStadiumSection`}><BuilderInner>
           <Selectable builderMode={builderMode} selected={selected} sectionKey="stadium" elementKey="stadium-heading" onSelect={selectElement}><div className="sectionHeading"><div><p className="eyebrow">{text.arena}</p><h2>{stadiumName}</h2></div></div></Selectable>
           <div className={`clubStadiumBuilder clubStadiumVariant-${section.variant}`} style={photoStyle}>
-            <Selectable builderMode={builderMode} selected={selected} sectionKey="stadium" elementKey="stadium-image" onSelect={selectElement}><div className="clubStadiumImage">{profile?.stadium_image_url ? <img src={profile.stadium_image_url} alt={stadiumName}/> : <span>{text.stadiumPhoto}</span>}<PhotoFocusDrag builderMode={builderMode} active={selected?.sectionKey==="stadium"&&selected.elementKey==="stadium-image"} focus={section.image_focus?.[breakpoint]??{x:50,y:52}} onChange={(next)=>patchImageFocus("stadium",next)}/></div></Selectable>
+            <Selectable builderMode={builderMode} selected={selected} sectionKey="stadium" elementKey="stadium-image" onSelect={selectElement}><div className="clubStadiumImage">{profile?.stadium_image_url ? <img src={publicAsset(profile.stadium_image_url)} alt={stadiumName}/> : <span>{text.stadiumPhoto}</span>}<PhotoFocusDrag builderMode={builderMode} active={selected?.sectionKey==="stadium"&&selected.elementKey==="stadium-image"} focus={section.image_focus?.[breakpoint]??{x:50,y:52}} onChange={(next)=>patchImageFocus("stadium",next)}/></div></Selectable>
             <Selectable builderMode={builderMode} selected={selected} sectionKey="stadium" elementKey="stadium-info" onSelect={selectElement}><div className="clubStadiumInfo"><div className="clubStadiumFacts"><Fact label={text.capacity} value={profile?.stadium_capacity ? profile.stadium_capacity.toLocaleString(locale === "ro" ? "ro-RO" : "ru-RU") : "—"}/><Fact label={text.address} value={stadiumAddress || "—"}/></div><ClubRichContent content={stadiumRich} fallbackText={stadiumDescription}/></div></Selectable>
           </div>
         </BuilderInner></section>;
@@ -347,7 +348,7 @@ function Selectable({builderMode,selected,sectionKey,elementKey,onSelect,childre
   return <div className={`clubTemplateSelectable ${active?"is-selected":""}`} onClick={(e)=>{e.preventDefault();e.stopPropagation();onSelect(sectionKey,elementKey);}}>{children}</div>;
 }
 
-function LeaderCard({leader,locale}:{leader:ClubLeader;locale:Locale}) { const hasPhoto=Boolean(leader.photo_url); return <article className={`clubLeaderCard${hasPhoto ? " has-photo" : " no-photo"}`}><div className="clubLeaderPhoto">{hasPhoto ? <img src={leader.photo_url!} alt={leader.name}/> : <><img className="clubLeaderPlaceholderCrest" src="/brand/fc-edinet-crest.png" alt="" aria-hidden="true"/><span>FC EDINEȚ</span></>}</div><div className="clubLeaderBody"><span className="clubLeaderRole">{localized(leader.role, leader.role_ro, locale)}</span><h3>{leader.name}</h3>{localized(leader.bio, leader.bio_ro, locale) && <p>{localized(leader.bio, leader.bio_ro, locale)}</p>}</div></article>; }
+function LeaderCard({leader,locale}:{leader:ClubLeader;locale:Locale}) { const hasPhoto=Boolean(leader.photo_url); return <article className={`clubLeaderCard${hasPhoto ? " has-photo" : " no-photo"}`}><div className="clubLeaderPhoto">{hasPhoto ? <img src={publicAsset(leader.photo_url!)} alt={leader.name}/> : <><img className="clubLeaderPlaceholderCrest" src="/brand/fc-edinet-crest.png" alt="" aria-hidden="true"/><span>FC EDINEȚ</span></>}</div><div className="clubLeaderBody"><span className="clubLeaderRole">{localized(leader.role, leader.role_ro, locale)}</span><h3>{leader.name}</h3>{localized(leader.bio, leader.bio_ro, locale) && <p>{localized(leader.bio, leader.bio_ro, locale)}</p>}</div></article>; }
 function AchievementList({items,locale,variant}:{items:ClubAchievement[];locale:Locale;variant:string}) { return <div className={`clubTimeline clubAchievementsVariant-${variant}`}>{items.map((item)=><article key={item.id}><div className="clubTimelineYear">{item.year || "—"}</div><div><h3>{localized(item.title,item.title_ro,locale)}</h3>{localized(item.description,item.description_ro,locale)&&<p>{localized(item.description,item.description_ro,locale)}</p>}</div></article>)}</div>; }
 function Fact({label,value}:{label:string;value:string}) { return <div className="clubFact"><span>{label}</span><strong>{value}</strong></div>; }
 function Contact({label,value}:{label:string;value:string|null|undefined}) { return <div className="clubContactRow"><span>{label}</span><strong>{value || "—"}</strong></div>; }

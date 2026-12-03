@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -540,7 +541,7 @@ export default async function PublicMatchPage({ params }: { params: Promise<{ id
           <div className="container">
             <div className="publicMatchSectionHead premiumSectionHead"><p className="eyebrow blue">FC EDINEȚ MEDIA</p><h2>{locale === "ro" ? "Fotografii de la meci" : "Фотографии матча"}</h2></div>
             <div className="matchMediaGrid">{matchAlbums.map((album) => <Link href={`/media/${album.slug}`} className="matchMediaAlbum" key={String(album.id)}>
-              {album.cover_image_url ? <img src={album.cover_image_url} alt="" loading="lazy" decoding="async" /> : <span className="matchMediaNoCover">FC EDINEȚ</span>}
+              {album.cover_image_url ? <img src={publicAsset(album.cover_image_url)} alt="" loading="lazy" decoding="async" /> : <span className="matchMediaNoCover">FC EDINEȚ</span>}
               <span className="matchMediaAlbumTitle">{album.title}<small>{locale === "ro" ? "Deschide albumul →" : "Открыть альбом →"}</small></span>
             </Link>)}</div>
           </div>
@@ -921,7 +922,7 @@ function PublicTeam({ team }: { team: ClubMatch["home"] }) {
   const logo = teamLogo(team);
   return (
     <div className="publicMatchDetailTeam">
-      {logo ? <img src={logo} alt="" /> : <span>{(team?.short_name || team?.name || "FC").slice(0, 3).toUpperCase()}</span>}
+      {logo ? <img src={publicAsset(logo)} alt="" /> : <span>{(team?.short_name || team?.name || "FC").slice(0, 3).toUpperCase()}</span>}
       <strong>{team?.name ?? "—"}</strong>
     </div>
   );
@@ -935,7 +936,7 @@ function PublicLineup({ side, team, settings, entries, events, secondYellowIds, 
   return (
     <article className={`publicMatchLineupTeam premiumLineupTeam${team?.is_club ? " is-club" : ""}`}>
       <header>
-        <div className="premiumLineupIdentity">{teamLogo(team) ? <img src={teamLogo(team) || ""} alt="" /> : <span>{(team?.short_name || teamName).slice(0,3).toUpperCase()}</span>}<div><h3>{teamName}</h3><small>{side === "home" ? (locale === "ro" ? "GAZDE" : "ХОЗЯЕВА") : (locale === "ro" ? "OASPEȚI" : "ГОСТИ")}</small></div></div>
+        <div className="premiumLineupIdentity">{teamLogo(team) ? <img src={publicAsset(teamLogo(team) || "")} alt="" /> : <span>{(team?.short_name || teamName).slice(0,3).toUpperCase()}</span>}<div><h3>{teamName}</h3><small>{side === "home" ? (locale === "ro" ? "GAZDE" : "ХОЗЯЕВА") : (locale === "ro" ? "OASPEȚI" : "ГОСТИ")}</small></div></div>
         <div className="premiumLineupMeta">{setting?.formation ? <span>{t.formation}: <b>{setting.formation}</b></span> : null}{setting?.coach_name ? <span>{t.coach}: <b>{setting.coach_name}</b></span> : null}</div>
       </header>
       {starters.length === 0 && substitutes.length === 0 ? <div className="adminEmpty">{t.noLineup}</div> : (
@@ -992,7 +993,7 @@ function LineupRow({ row, t, locale, events, secondYellowIds, photo, profileSlug
       {profileHref ? (
         <Link prefetch={false} className="premiumLineupPlayerLink" href={profileHref} aria-label={`${row.player_name || "—"} — ${locale === "ro" ? "profil" : "профиль"}`}>
           <div className={`premiumLineupAvatar${photo ? " has-photo" : ""}`}>
-            {photo ? <><img className="premiumLineupAvatarThumb" src={photo} alt="" /><img className="premiumLineupAvatarPreview" src={photo} alt="" /></> : <span>{row.shirt_number ?? "—"}</span>}
+            {photo ? <><img className="premiumLineupAvatarThumb" src={publicAsset(photo)} alt="" /><img className="premiumLineupAvatarPreview" src={publicAsset(photo)} alt="" /></> : <span>{row.shirt_number ?? "—"}</span>}
           </div>
           <b>{row.shirt_number ?? "—"}</b>
           {playerName}
@@ -1000,7 +1001,7 @@ function LineupRow({ row, t, locale, events, secondYellowIds, photo, profileSlug
       ) : (
         <>
           <div className={`premiumLineupAvatar${photo ? " has-photo" : ""}`}>
-            {photo ? <><img className="premiumLineupAvatarThumb" src={photo} alt="" /><img className="premiumLineupAvatarPreview" src={photo} alt="" /></> : <span>{row.shirt_number ?? "—"}</span>}
+            {photo ? <><img className="premiumLineupAvatarThumb" src={publicAsset(photo)} alt="" /><img className="premiumLineupAvatarPreview" src={publicAsset(photo)} alt="" /></> : <span>{row.shirt_number ?? "—"}</span>}
           </div>
           <b>{row.shirt_number ?? "—"}</b>
           {playerName}

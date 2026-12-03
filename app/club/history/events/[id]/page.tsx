@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ClubSectionShell from "@/app/components/ClubSectionShell";
@@ -51,7 +52,7 @@ export default async function ClubHistoryEventPage({ params }: Props) {
       <Link className="clubHistoryEventBack" href="/club/history#club-chronology">← {copy.back}</Link>
       <article className="clubHistoryEventArticle">
         <header className="clubHistoryEventArticleHead"><p>{historyDate(event, locale)} · {copy[event.event_kind]}</p><h1>{title}</h1></header>
-        {event.image_url && <img className="clubHistoryEventArticleImage" src={event.image_url} alt={title} />}
+        {event.image_url && <img className="clubHistoryEventArticleImage" src={publicAsset(event.image_url)} alt={title} />}
         {description && <div className="clubHistoryEventArticleBody">{description.split(/\n\s*\n|\r?\n/).filter(Boolean).map((part,index)=><p key={index}>{part.trim()}</p>)}</div>}
         <nav className="clubHistoryEventRelations" aria-label={locale === "ro" ? "Referințe" : "Связанные материалы"}>
           {season && <Link href={`/club/seasons/${encodeURIComponent(season.slug)}`}>{copy.season}: {season.name} →</Link>}

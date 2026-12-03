@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import StandingsTable from "@/app/components/StandingsTable";
@@ -93,7 +94,7 @@ export default async function StandingsPage({ searchParams }: PageProps) {
           <div><strong>{pointsGap ? `-${pointsGap}` : "0"}</strong><span>{spotlightText.toLeader}</span></div>
         </div>
       </div>
-      <div className="standingsTopThree"><span>{spotlightText.leaders}</span><div>{sortedStandings.slice(0,3).map((entry,index)=><article key={entry.id} className={entry.team?.is_club ? "is-club" : ""}><b>{index+1}</b>{entry.team?.logo_url ? <img src={entry.team.logo_url} alt=""/> : entry.team?.is_club ? <img src="/brand/fc-edinet-crest.png" alt=""/> : <i>{(entry.team?.short_name || entry.team?.name || "FC").slice(0,3).toUpperCase()}</i>}<strong>{entry.team?.short_name || entry.team?.name}</strong><em>{entry.points} {spotlightText.ptsShort}</em></article>)}</div></div>
+      <div className="standingsTopThree"><span>{spotlightText.leaders}</span><div>{sortedStandings.slice(0,3).map((entry,index)=><article key={entry.id} className={entry.team?.is_club ? "is-club" : ""}><b>{index+1}</b>{entry.team?.logo_url ? <img src={publicAsset(entry.team.logo_url)} alt=""/> : entry.team?.is_club ? <img src="/brand/fc-edinet-crest.png" alt=""/> : <i>{(entry.team?.short_name || entry.team?.name || "FC").slice(0,3).toUpperCase()}</i>}<strong>{entry.team?.short_name || entry.team?.name}</strong><em>{entry.points} {spotlightText.ptsShort}</em></article>)}</div></div>
     </section>}
     {standings.length ? <StandingsTable entries={standings} locale={locale}/> : <div className="adminEmpty">{text.empty}</div>}<StandingsNotes notes={notes} locale={locale}/></div></section>
   </main>;

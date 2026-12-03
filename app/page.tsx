@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import PublicImage from "@/app/components/PublicImage";
@@ -275,7 +276,7 @@ export default async function Home() {
               mobile={hero?.mobile_background_image_url}
             />
           ) : (
-            <div className="fcRefHeroFallback"><img src={CLUB_LOGO} alt="" decoding="async" fetchPriority="high" /></div>
+            <div className="fcRefHeroFallback"><img src={publicAsset(CLUB_LOGO)} alt="" decoding="async" fetchPriority="high" /></div>
           )}
           <span className="fcRefHeroOverlay" />
         </div>
@@ -462,7 +463,7 @@ export default async function Home() {
         </div>
       </section>}
 
-      {sectionEnabled("partners") && <section className="fcRefPartnersStrip"><div className="container fcRefPartnersInner"><strong>{locale === "ro" ? "PARTENERII NOȘTRI" : "НАШИ ПАРТНЁРЫ"}</strong><div className="fcRefPartnerLogos">{partners.map((partner) => partner.website_url ? <a key={partner.id} href={partner.website_url} target="_blank" rel="noreferrer"><img src={partner.logo_url} alt={partner.name} loading="lazy" decoding="async"/></a> : <span key={partner.id}><img src={partner.logo_url} alt={partner.name} loading="lazy" decoding="async"/></span>)}</div><Link href="/partners">{locale === "ro" ? "ÎMPREUNĂ CONSTRUIM MAI MULT" : "ВМЕСТЕ СТРОИМ БОЛЬШЕ"}</Link></div></section>}
+      {sectionEnabled("partners") && <section className="fcRefPartnersStrip"><div className="container fcRefPartnersInner"><strong>{locale === "ro" ? "PARTENERII NOȘTRI" : "НАШИ ПАРТНЁРЫ"}</strong><div className="fcRefPartnerLogos">{partners.map((partner) => partner.website_url ? <a key={partner.id} href={partner.website_url} target="_blank" rel="noreferrer"><img src={publicAsset(partner.logo_url)} alt={partner.name} loading="lazy" decoding="async"/></a> : <span key={partner.id}><img src={publicAsset(partner.logo_url)} alt={partner.name} loading="lazy" decoding="async"/></span>)}</div><Link href="/partners">{locale === "ro" ? "ÎMPREUNĂ CONSTRUIM MAI MULT" : "ВМЕСТЕ СТРОИМ БОЛЬШЕ"}</Link></div></section>}
     </main>
   );
 }
@@ -474,7 +475,7 @@ function RecentMatchTeam({ team, locale }: { team: ClubMatch["home"]; locale: Lo
     <div className={`fcRefRecentMatchTeam${team?.is_club ? " is-club" : " is-rival"}`}>
       <div className="fcRefRecentMatchLogoBox" aria-hidden="true">
         <div className="fcRefRecentMatchCrest">
-          {logo ? <img src={logo} alt="" /> : <span>{fallback}</span>}
+          {logo ? <img src={publicAsset(logo)} alt="" /> : <span>{fallback}</span>}
         </div>
       </div>
       <strong>{team?.short_name || team?.name || (locale === "ro" ? "Echipă" : "Команда")}</strong>
@@ -484,7 +485,7 @@ function RecentMatchTeam({ team, locale }: { team: ClubMatch["home"]; locale: Lo
 
 function ReferenceTeam({ team, locale, label }: { team: ClubMatch["home"]; locale: Locale; label?: string }) {
   const logo = team?.logo_url || (team?.is_club ? CLUB_LOGO : null);
-  return <div className="fcRefTeamBadge">{label ? <small>{label}</small> : null}{logo ? <img src={logo} alt="" /> : <span>{(team?.short_name || team?.name || "FC").slice(0,3).toUpperCase()}</span>}<strong>{team?.short_name || team?.name || (locale === "ro" ? "Echipă" : "Команда")}</strong></div>;
+  return <div className="fcRefTeamBadge">{label ? <small>{label}</small> : null}{logo ? <img src={publicAsset(logo)} alt="" /> : <span>{(team?.short_name || team?.name || "FC").slice(0,3).toUpperCase()}</span>}<strong>{team?.short_name || team?.name || (locale === "ro" ? "Echipă" : "Команда")}</strong></div>;
 }
 
 function ReferencePlayer({ player, locale }: { player: Pick<Player, "id" | "first_name" | "last_name" | "slug" | "shirt_number" | "position" | "photo_url">; locale: Locale }) {

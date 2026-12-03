@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import { getImageProps } from "next/image";
 import { isOptimizablePublicImage } from "@/app/components/PublicImage";
 
@@ -23,6 +24,7 @@ function sourceSet(src: string, width: number): string {
 }
 
 export default function ResponsiveHeroImage({ desktop, tablet, mobile }: Props) {
+  desktop = publicAsset(desktop);
   const optimizeDesktop = isOptimizablePublicImage(desktop);
   const desktopProps = optimizeDesktop
     ? getImageProps({
@@ -34,8 +36,8 @@ export default function ResponsiveHeroImage({ desktop, tablet, mobile }: Props) 
 
   return (
     <picture>
-      {mobile && <source media="(max-width: 680px)" sizes="100vw" srcSet={sourceSet(mobile, 960)} />}
-      {tablet && <source media="(max-width: 980px)" sizes="100vw" srcSet={sourceSet(tablet, 1280)} />}
+      {mobile && <source media="(max-width: 680px)" sizes="100vw" srcSet={publicAsset(sourceSet(mobile, 960))} />}
+      {tablet && <source media="(max-width: 980px)" sizes="100vw" srcSet={publicAsset(sourceSet(tablet, 1280))} />}
       <img {...desktopProps} alt="" />
     </picture>
   );

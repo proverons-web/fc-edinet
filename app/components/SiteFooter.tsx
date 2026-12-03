@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import { getLocale } from "@/lib/locale";
@@ -42,7 +43,7 @@ export default async function SiteFooter() {
       <div className="container footerGrid globalFooterGrid" style={{ "--footer-columns": String(Math.max(1, visibleColumns.length)) } as React.CSSProperties}>
         <div className="globalFooterBrand">
           <Link className="brand" href="/">
-            <img className="globalBrandLogo" src={config.logo_mode === "image" && config.logo_url ? config.logo_url : "/brand/fc-edinet-crest.png"} alt="FC Edineț" loading="lazy" decoding="async" style={{ width: Math.max(config.logo_width, 54) }} />
+            <img className="globalBrandLogo" src={publicAsset(config.logo_mode === "image" && config.logo_url ? config.logo_url : "/brand/fc-edinet-crest.png")} alt="FC Edineț" loading="lazy" decoding="async" style={{ width: Math.max(config.logo_width, 54) }} />
             <span className="brandText"><strong>{config.brand_name}</strong><small>{config.brand_subtitle}</small></span>
           </Link>
           {config.show_about && <p>{localizedValue(config.about_ru, config.about_ro, locale) || fallbackText.about}</p>}

@@ -1,4 +1,5 @@
 "use server";
+import { preparePublicUpload } from "@/lib/prepare-public-upload";
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/editorial";
@@ -523,6 +524,9 @@ async function uploadClubImage(
     };
   }
 
+  try { file = await preparePublicUpload(file, 1600); }
+  catch { return { ok: false, error: "Не удалось обработать изображение." }; }
+
   const ext =
     file.type === "image/png"
       ? "png"
@@ -535,7 +539,7 @@ async function uploadClubImage(
   const { error } = await supabase.storage
     .from("club")
     .upload(path, file, {
-      cacheControl: "3600",
+      cacheControl: "31536000",
       upsert: false,
       contentType: file.type,
     });

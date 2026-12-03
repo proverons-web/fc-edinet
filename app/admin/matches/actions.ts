@@ -1,4 +1,5 @@
 "use server";
+import { preparePublicUpload } from "@/lib/prepare-public-upload";
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -438,13 +439,15 @@ async function uploadTeamLogo(
     };
   }
 
+  try { file = await preparePublicUpload(file, 512); }
+  catch { return { ok: false, error: "Не удалось обработать логотип.", path: null, publicUrl: null }; }
   const ext = extensionForFile(file);
   const path = `${userId}/${Date.now()}-${slug}.${ext}`;
 
   const { error } = await supabase.storage
     .from("teams")
     .upload(path, file, {
-      cacheControl: "3600",
+      cacheControl: "31536000",
       upsert: false,
       contentType: file.type,
     });

@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import PublicImage from "@/app/components/PublicImage";
 import type { Metadata } from "next";
 import { cache } from "react";
@@ -892,7 +893,7 @@ function PlayerRecentMatchRow({ item, locale, text }: { item: RecentPlayerMatch;
       </div>
       <div className="playerRecentOpponent">
         <span className={`playerMatchResult ${result.className}`} title={locale === "ro" ? (result.className === "w" ? "Victorie" : result.className === "d" ? "Egal" : "Înfrângere") : (result.className === "w" ? "Победа" : result.className === "d" ? "Ничья" : "Поражение")}>{resultLabel}</span>
-        {opponent?.logo_url ? <img src={opponent.logo_url} alt="" /> : <span className="playerRecentOpponentLogo">FC</span>}
+        {opponent?.logo_url ? <img src={publicAsset(opponent.logo_url)} alt="" /> : <span className="playerRecentOpponentLogo">FC</span>}
         <div>
           <strong>{opponent?.name ?? "—"}</strong>
           <span>{formatScore(match)}{cupResultDetail(match,locale) ? ` (${cupResultDetail(match,locale)})` : ""} · {clubIsHome ? (locale === "ro" ? "acasă" : "дома") : (locale === "ro" ? "deplasare" : "в гостях")}</span>

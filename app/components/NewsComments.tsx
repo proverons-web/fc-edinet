@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { commentsText } from "@/lib/comments-i18n";
 import { dateLocale, type Locale } from "@/lib/i18n";
@@ -96,7 +97,7 @@ export default function NewsComments({
               <article className="commentCard" key={String(comment.id)}>
                 <div className="commentAvatar">
                   {comment.author_avatar_url ? (
-                    <img src={comment.author_avatar_url} alt="" />
+                    <img src={publicAsset(comment.author_avatar_url)} alt="" />
                   ) : (
                     <span>{comment.author_display_name.slice(0, 1).toUpperCase()}</span>
                   )}

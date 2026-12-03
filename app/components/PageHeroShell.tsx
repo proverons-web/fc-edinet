@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import type { CSSProperties, ReactNode } from "react";
 import { heroLayerVisible } from "@/lib/hero-builder";
 import type { SitePageDesignSnapshot } from "@/lib/types";
@@ -73,11 +74,11 @@ export default function PageHeroShell({
       {hasMedia && desktopSrc && tabletSrc && mobileSrc && (
         <div className="managedPageHeroMedia" aria-hidden="true">
           <picture>
-            <source media="(max-width: 680px)" srcSet={mobileSrc} />
-            <source media="(max-width: 980px)" srcSet={tabletSrc} />
+            <source media="(max-width: 680px)" srcSet={publicAsset(mobileSrc)} />
+            <source media="(max-width: 980px)" srcSet={publicAsset(tabletSrc)} />
             <img
               className="managedPageHeroResponsive"
-              src={desktopSrc}
+              src={publicAsset(desktopSrc)}
               alt=""
               width={1600}
               height={900}

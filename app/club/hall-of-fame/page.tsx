@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import ClubSectionShell from "@/app/components/ClubSectionShell";
 import { getLocale } from "@/lib/locale";
@@ -98,7 +99,7 @@ export default async function HallOfFamePage({ searchParams }: { searchParams: S
                     aria-label={`${copy.readMore}: ${name}`}>
                     <div className="hallV2Portrait">
                       {entry.photo_url ? (
-                        <img src={entry.photo_url} alt="" loading="lazy" decoding="async" />
+                        <img src={publicAsset(entry.photo_url)} alt="" loading="lazy" decoding="async" />
                       ) : (
                         <img src="/brand/fc-edinet-crest.png" className="hallV2Crest" alt="" loading="lazy" />
                       )}

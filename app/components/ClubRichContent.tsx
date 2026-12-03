@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/public-asset";
 import type { CSSProperties } from "react";
 import { normalizeClubRichContent, plainTextToClubRichContent, sanitizeInlineHtml } from "@/lib/club-rich-content";
 
@@ -14,7 +15,7 @@ export default function ClubRichContent({ content, fallbackText, className = "" 
       if (block.type === "divider") return <hr key={block.id} className="clubRichDivider"/>;
       if (block.type === "image") {
         const style = { "--rich-image-width": `${block.width ?? 100}%`, "--rich-image-radius": `${block.radius ?? 18}px` } as CSSProperties;
-        return <figure key={block.id} className={`clubRichImage clubRichImage-${block.wrap ?? "none"} align-${block.align ?? "left"}`} style={style}><img src={block.image_url} alt={block.alt || block.caption || ""}/>{block.caption && <figcaption>{block.caption}</figcaption>}</figure>;
+        return <figure key={block.id} className={`clubRichImage clubRichImage-${block.wrap ?? "none"} align-${block.align ?? "left"}`} style={style}><img src={publicAsset(block.image_url)} alt={block.alt || block.caption || ""}/>{block.caption && <figcaption>{block.caption}</figcaption>}</figure>;
       }
       const align = block.align ?? "left";
       if (block.type === "bulleted_list" || block.type === "numbered_list") {
