@@ -1,4 +1,42 @@
-/* v2.30.37 — compact visitor analytics workspace */
-.analyticsKpiGridCompact{grid-template-columns:repeat(6,minmax(0,1fr));margin:16px 0}.analyticsKpiGridCompact .analyticsKpi{min-height:104px;padding:14px}.analyticsKpiGridCompact .analyticsKpi strong{font-size:32px}.analyticsComparisonGrid{grid-template-columns:repeat(2,minmax(0,260px));margin:0}.analyticsPanel:has(.analyticsComparisonGrid){border:1px solid #9dbde0;background:linear-gradient(135deg,#f5f9ff 0%,#fff 68%);box-shadow:0 14px 34px rgba(10,83,157,.1)}.analyticsPanel:has(.analyticsComparisonGrid)>header{padding-bottom:13px;border-bottom:1px solid #dbe8f4}.analyticsPanel:has(.analyticsComparisonGrid) h2{font-size:23px}.analyticsTrafficPanel .analyticsChart{gap:3px;min-width:0}.analyticsTrafficPanel .analyticsChartDay>span{font-size:8px}.analyticsTrafficPanel .analyticsChartDay:nth-child(2n)>span{visibility:hidden}.analyticsTrafficPanel .analyticsChartDay:hover>span{visibility:visible}.analyticsLowerGrid{grid-template-columns:minmax(0,1.6fr) minmax(300px,.8fr);align-items:stretch}.analyticsGeoPanel{min-height:420px}.analyticsMap{position:relative;min-height:315px;margin-top:5px;overflow:hidden;border:1px solid #dce8f2;border-radius:12px;background:radial-gradient(circle at 52% 44%,#fff 0,#f5f9fc 70%)}.analyticsMapSvg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);fill:#dce8f0;stroke:#c9d9e5;stroke-width:2;opacity:.9}.analyticsMapPoint{position:absolute;z-index:2;display:grid;place-items:center;transform:translate(-50%,-50%);cursor:help}.analyticsMapPoint i{display:block;width:13px;height:13px;border:3px solid #fff;border-radius:50%;background:#0f63ff;box-shadow:0 0 0 4px rgba(15,99,255,.2),0 3px 9px rgba(8,43,85,.25)}.analyticsMapPoint b{position:absolute;top:17px;padding:2px 4px;border-radius:4px;background:#082b55;color:#fff;font-size:8px;letter-spacing:.04em;opacity:0;transition:opacity .15s}.analyticsMapPoint:hover b,.analyticsMapPoint:focus b{opacity:1}.analyticsCompactPanel{display:flex;flex-direction:column}.analyticsCompactPanel>header{margin-bottom:10px}.analyticsCompactPanel h2{font-size:21px}.analyticsCompactStats{display:grid;gap:12px}.analyticsCompactStats>div{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center}.analyticsCompactStats span{color:#46637e;font-size:12px;font-weight:750}.analyticsCompactStats strong{color:#082b55;font-family:var(--font-fce-display),Arial,sans-serif;font-size:20px}.analyticsCompactStats i{grid-column:1/-1;display:block;height:5px;border-radius:99px;background:#edf3f8;overflow:hidden}.analyticsCompactStats u{display:block;height:100%;border-radius:inherit;background:#0f63ff;text-decoration:none}.analyticsCompactDivider{height:1px;margin:22px 0;border-top:1px dashed #d6e1eb}
-@media(max-width:1180px){.analyticsKpiGridCompact{grid-template-columns:repeat(3,minmax(0,1fr))}.analyticsLowerGrid{grid-template-columns:1fr 1fr}}
-@media(max-width:720px){.analyticsKpiGridCompact{grid-template-columns:repeat(2,minmax(0,1fr))}.analyticsComparisonGrid{grid-template-columns:1fr 1fr}.analyticsLowerGrid{grid-template-columns:1fr}.analyticsGeoPanel{min-height:360px}.analyticsMap{min-height:270px}.analyticsTrafficPanel .analyticsChart{overflow-x:auto;grid-template-columns:repeat(var(--chart-days),minmax(24px,1fr));min-width:max(100%,calc(var(--chart-days) * 24px))}}
+/* Analytics layout is scoped to the admin statistics route. */
+.siteAnalyticsPage .analyticsOverview{display:grid;grid-template-columns:minmax(0,5fr) minmax(310px,2fr);gap:12px;margin:16px 0;align-items:stretch}
+.siteAnalyticsPage .analyticsOverview>section{margin:0}
+.siteAnalyticsPage .analyticsKpiGridCompact{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.siteAnalyticsPage .analyticsOverview .analyticsKpi{min-height:105px;padding:13px;gap:5px;align-content:center;box-shadow:none}
+.siteAnalyticsPage .analyticsOverview .analyticsKpi strong{font-size:30px}
+.siteAnalyticsPage .analyticsOverview .analyticsKpi span{font-size:8px}
+.siteAnalyticsPage .analyticsOverview .analyticsKpi small{font-size:10px}
+.siteAnalyticsPage .analyticsComparison{padding:10px;background:#eaf3ff;border:1px solid #9abce5}
+.siteAnalyticsPage .analyticsComparison>header{margin:0 0 7px;display:flex;align-items:center}
+.siteAnalyticsPage .analyticsComparison h2{font-size:13px;margin:0}
+.siteAnalyticsPage .analyticsComparison .eyebrow{font-size:8px;margin:0 0 3px}
+.siteAnalyticsPage .analyticsComparisonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.siteAnalyticsPage .analyticsComparisonGrid .analyticsKpi{min-height:72px;padding:9px;background:transparent;border:0;border-left:2px solid #0f63ff;border-radius:0}
+.siteAnalyticsPage .analyticsComparisonGrid .analyticsKpi strong{font-size:26px}
+.analyticsDailyChart{display:grid;grid-template-columns:repeat(var(--chart-days),minmax(0,1fr));gap:2px;height:230px;padding:20px 0 0;border-top:1px solid #edf2f7;position:relative}
+.analyticsDailyColumn{display:flex;flex-direction:column;min-width:0;height:100%;gap:6px}
+.analyticsDayTarget{position:relative;display:flex;align-items:flex-end;justify-content:center;flex:1;min-height:0;outline-offset:2px;border-bottom:1px solid #dce5ee}
+.analyticsDayTarget>i{display:block;width:82%;max-width:44px;background:#1768e5;border-radius:3px 3px 0 0}
+.month-0 .analyticsDayTarget>i{background:#599ab9}
+.analyticsPeriod-30 .analyticsDayTarget>i{width:70%;max-width:48px;background:#1768e5}
+.analyticsDailyColumn>small{text-align:center;font-size:9px;color:#6b8298}
+.analyticsDayTip{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#082b55;color:white;font-size:11px;padding:9px 12px;border-radius:6px;white-space:nowrap;z-index:5;pointer-events:none;box-shadow:0 6px 18px #082b5533}
+.analyticsDayTip b{display:block;margin-top:4px}
+.analyticsDayTarget:hover .analyticsDayTip,.analyticsDayTarget:focus .analyticsDayTip{display:block}
+.analyticsDailyColumn:first-child .analyticsDayTip{left:0;transform:none}.analyticsDailyColumn:last-child .analyticsDayTip{left:auto;right:0;transform:none}
+.analyticsDayTarget:hover{background:#eaf3ff}.analyticsMonthLegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:10px;color:#577087}.analyticsMonthLegend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;background:#1768e5}.analyticsMonthLegend .month-0:before{background:#599ab9}
+.siteAnalyticsPage .analyticsLowerGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.siteAnalyticsPage .analyticsGeoPanel{min-height:0}
+.analyticsWorldMap{position:relative;background:#f0f7fc;border:1px solid #d2e2ee;border-radius:10px;padding:32px 10px 8px}
+.analyticsWorldMap svg{display:block;width:100%;height:auto;max-height:680px}
+.analyticsWorldMap path{fill:#dce8f1;stroke:#fff;stroke-width:.7;transition:fill .15s}
+.analyticsWorldMap path.visited{fill:#9bc5e8}.analyticsWorldMap path:hover{fill:#70acdc}
+.analyticsWorldMap circle{fill:#0756be;stroke:white;stroke-width:1.4;cursor:help}
+.analyticsWorldMap circle:hover,.analyticsWorldMap circle:focus{fill:#edaf16;stroke:#082b55}
+.analyticsMapTooltip{position:absolute;top:10px;left:12px;right:12px;text-align:center;font-size:12px;color:#173b5e;font-weight:750;pointer-events:none}
+.analyticsMapCredit,.analyticsUnlocated{display:block;font-size:10px;color:#768a9c;line-height:1.5;margin-top:8px}
+.siteAnalyticsPage .analyticsCompactPanel{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.analyticsCompactStats{display:grid;gap:10px}.analyticsCompactStats>div{display:grid;grid-template-columns:1fr auto;gap:5px 12px}.analyticsCompactStats span{color:#46637e;font-size:12px}.analyticsCompactStats strong{color:#082b55}.analyticsCompactStats i{grid-column:1/-1;display:block;height:5px;background:#edf3f8}.analyticsCompactStats u{display:block;height:100%;background:#0f63ff}
+.analyticsCompactDivider{display:none}
+@media(max-width:1100px){.siteAnalyticsPage .analyticsOverview{overflow-x:auto;grid-template-columns:minmax(600px,5fr) minmax(310px,2fr);padding-bottom:8px}}
+@media(max-width:600px){.analyticsDailyChart{height:190px;gap:1px}.analyticsDayTip{font-size:10px;padding:7px}.siteAnalyticsPage .analyticsCompactPanel{grid-template-columns:1fr}.analyticsMapTooltip{font-size:10px}.analyticsWorldMap{padding-top:40px}}

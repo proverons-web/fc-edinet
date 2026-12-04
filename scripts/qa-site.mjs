@@ -122,8 +122,8 @@ ok("next match VS circle replaced", homeCss.includes('Modern VS separator') && h
 ok("results rail frame and rounding removed", homeCss.includes('.fcV215ResultsSection .fcV215MatchRailWide{') && homeCss.includes('.fcV215ResultsSection .fcRefRecentMatchCard,') && homeCss.includes('border:0!important;') && homeCss.includes('border-radius:0!important;'));
 ok("homepage news rounding removed", homeCss.includes('.fcRefLeadColumn,\n.fcRefLatestColumn{') && homeCss.includes('.fcRefNewsRow>div{\n  border-radius:0!important;'));
 const releaseSource = read("lib/release.ts");
-ok("canonical release constant", releaseSource.includes('RELEASE_VERSION = "2.30.38"'));
-ok("release version", JSON.parse(read("package.json")).version === "2.30.38");
+ok("canonical release constant", releaseSource.includes('RELEASE_VERSION = "2.30.39"'));
+ok("release version", JSON.parse(read("package.json")).version === "2.30.39");
 
 ok("v2.28.8 next-match footprint restored", homeCss.includes("FC EDINEȚ v2.28.8 — LARGE CRESTS WITHOUT TALLER MATCH CARD") && homeCss.includes("min-height:168px!important") && homeCss.includes("height:168px!important"));
 ok("v2.28.8 crests enlarge without layout growth", homeCss.includes("transform:scale(1.58) translateY(-7px)!important"));
@@ -133,7 +133,7 @@ ok("v2.28.10 recent match crest alignment fixed", homeCss.includes("FC EDINEȚ v
 ok("v2.28.11 recent match crest stage added", homepageSource.includes('className="fcRefRecentMatchCrest"') && homeCss.includes("FC EDINEȚ v2.28.11 — RECENT MATCHES HORIZONTAL CREST LINE"));
 ok("recent match crests aligned", homeCss.includes("object-position:center center!important") && homepageSource.includes('className="fcRefRecentMatchLogoBox"'));
 const legacyTxt = fs.readdirSync(root).filter((name)=>/^(STEP-|DEPLOY-|FIX-).*\.txt$/.test(name));
-ok("v2.28.24 legacy step/deploy/fix txt pruned", legacyTxt.length === 1 && legacyTxt[0] === 'STEP-2.30.38.txt', legacyTxt.join(', '));
+ok("v2.28.24 legacy step/deploy/fix txt pruned", legacyTxt.length === 1 && legacyTxt[0] === 'STEP-2.30.39.txt', legacyTxt.join(', '));
 ok("v2.28.12 recent match side padding restored", homeCss.includes("FC EDINEȚ v2.28.12 — RECENT MATCH SIDE PADDING FIX"));
 ok("v2.28.13 recent match logo boxes added", homepageSource.includes('className="fcRefRecentMatchLogoBox"') && homeCss.includes("FC EDINEȚ v2.28.13 — RECENT MATCH LOGO BOXES"));
 ok("v2.28.14 recent match card compacted", homeCss.includes("FC EDINEȚ v2.28.14 — RECENT MATCH CARD COMPACTION"));
@@ -149,7 +149,7 @@ ok("v2.28.21 analytics ingest guarded", exists("database/066_guard_analytics_ing
 ok("v2.28.21 tracker no longer creates browser visitor IDs", !read("app/components/VisitorTracker.tsx").includes("localStorage") && !read("app/components/VisitorTracker.tsx").includes("visitorId"));
 ok("v2.28.21 analytics hashes trusted client IP server-side", read("app/api/analytics/visit/route.ts").includes("x-vercel-forwarded-for") && read("app/api/analytics/visit/route.ts").includes("createHmac") && read("app/api/analytics/visit/route.ts").includes("ANALYTICS_IP_SALT") && read("app/api/analytics/visit/route.ts").includes('supabase.rpc("record_site_visit_v4"'));
 ok("v2.28.21 preview analytics excluded", read("app/api/analytics/visit/route.ts").includes('process.env.VERCEL_ENV !== "production"'));
-ok("v2.28.21 demographic shares use unique IP denominator", read("app/admin/site-analytics/page.tsx").includes("share(number(row.unique_visitors), summary.period_unique)") && read("app/admin/site-analytics/page.tsx").includes('valueTitle="доля уникальных IP"'));
+ok("Demographic map and compact shares use unique IP denominator", read("app/admin/site-analytics/page.tsx").includes("share(number(row.unique_visitors), summary.period_unique)") && read("app/admin/site-analytics/page.tsx").includes('total={summary.period_unique}') && read("app/admin/site-analytics/VisitorMap.tsx").includes("count / total * 100"));
 ok("v2.28.21 analytics salt diagnostics present", read("app/admin/diagnostics/page.tsx").includes('label: "ANALYTICS_IP_SALT"') && read("scripts/check-deploy.mjs").includes("ANALYTICS_IP_SALT"));
 ok("v2.28.21 generic hero flex excludes player profile grid", read("app/globals.css").includes(".pageHeroContent:not(.playerProfileGrid){display:flex;flex-direction:column}"));
 ok("v2.28.21 player profile desktop grid restored", read("app/visual-polish.css").includes("FC EDINEȚ v2.28.21 — PLAYER PROFILE HERO GRID RESTORE") && read("app/visual-polish.css").includes("display:grid!important") && read("app/visual-polish.css").includes("grid-template-columns:minmax(330px,.78fr) minmax(0,1.22fr)!important") && read("app/visual-polish.css").includes("grid-column:1!important") && read("app/visual-polish.css").includes("grid-column:2!important"));
