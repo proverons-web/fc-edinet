@@ -70,7 +70,7 @@ check("Optimized images declare dimensions and responsive sizes", () => {
 });
 check("Global design short-cache and publish invalidation are linked", () => {
   assert.match(globalDesign,/unstable_cache/);
-  assert.match(globalDesign,/revalidate: 30, tags: \["fce-public-global-designs"\]/);
+  assert.match(globalDesign,/revalidate: 300, tags: \["fce-public-global-designs"\]/);
   assert.match(globalActions,/updateTag\("fce-public-global-designs"\)/);
   assert.match(globalActions,/if \(intent === "draft"\)/);
 });

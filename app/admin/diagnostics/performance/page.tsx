@@ -75,7 +75,7 @@ export default async function PerformanceMonitoringPage({
           <div>
             <p className="eyebrow">FC EDINEȚ • FIELD METRICS</p>
             <h1>Реальная скорость и ошибки</h1>
-            <p>Обезличенные измерения браузеров посетителей. Без IP-адресов, идентификаторов пользователей и текста ошибок.</p>
+            <p>Обезличенные измерения браузеров посетителей. Без IP-адресов, идентификаторов пользователей и текста ошибок. С версии 2.30.34 замеры скорости собираются для 25% загрузок страниц; ошибки браузера регистрируются на всех загрузках.</p>
           </div>
           <div className="adminHeroActions"><Link className="secondaryButton" href="/admin/diagnostics">← Диагностика</Link></div>
         </div>

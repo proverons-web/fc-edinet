@@ -25,7 +25,7 @@ const getVisitCounts = unstable_cache(async (): Promise<VisitCounts | null> => {
   } catch {
     return null;
   }
-}, ["fce-public-visit-counts-v1"], { revalidate: 60 });
+}, ["fce-public-visit-counts-v1"], { revalidate: 300 });
 
 export default async function SiteFooter() {
   const locale = await getLocale();

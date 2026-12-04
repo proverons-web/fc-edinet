@@ -26,7 +26,7 @@ const loadPublicSiteMenu = unstable_cache(async (): Promise<SiteMenuItem[]> => {
     // Navigation must survive brief network or database outages.
     return canonicalPublicMenu;
   }
-}, ["fce-public-site-menu-v1"], { revalidate: 60, tags: ["fce-public-site-menu"] });
+}, ["fce-public-site-menu-v1"], { revalidate: 300, tags: ["fce-public-site-menu"] });
 
 // Avoid duplicate reads if the menu is requested more than once in one render.
 export const getPublicSiteMenu = cache(loadPublicSiteMenu);

@@ -15,6 +15,9 @@ const VITALS = new Set(["LCP", "INP", "CLS", "FCP", "TTFB"]);
 const observed = new Set<string>();
 let sentCount = 0;
 let errorCount = 0;
+// One decision per document: retain coherent vitals for 25% of page loads.
+// Browser errors are always reported, independently of this sample.
+let sampleVitals: boolean | undefined;
 
 function routeKey(path: string): string | null {
   const clean = path.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/";
@@ -54,6 +57,8 @@ function postMetric(metric: string, value: number, onceKey: string) {
 // Stable callback: Next.js recommends registering the Web Vitals callback once.
 function onWebVital(metric: { id: string; name: string; value: number }) {
   if (!VITALS.has(metric.name)) return;
+  sampleVitals ??= Math.random() < 0.25;
+  if (!sampleVitals) return;
   postMetric(metric.name, metric.value, `vital:${metric.id}`);
 }
 

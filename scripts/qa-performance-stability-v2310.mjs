@@ -18,19 +18,19 @@ function check(label, fn) {
   try { fn(); checks.push(true); console.log("PASS", label); }
   catch (err) { checks.push(false); console.error("FAIL", label, err.message); }
 }
-check("v2.30.33 release and canonical version agree", () => {
-  assert.equal(pkg.version, "2.30.33");
-  assert.match(read("lib/release.ts"), /RELEASE_VERSION = "2\.30\.33"/);
-  assert.deepEqual(fs.readdirSync(root).filter(n => /^STEP-.*\.txt$/.test(n)), ["STEP-2.30.33.txt"]);
+check("v2.30.34 release and canonical version agree", () => {
+  assert.equal(pkg.version, "2.30.34");
+  assert.match(read("lib/release.ts"), /RELEASE_VERSION = "2\.30\.34"/);
+  assert.deepEqual(fs.readdirSync(root).filter(n => /^STEP-.*\.txt$/.test(n)), ["STEP-2.30.34.txt"]);
 });
 check("Public menu comes from cookie-free public client", () => {
   assert.match(menu, /createPublicClient\(\)/);
   assert.doesNotMatch(menu, /cookies\(|headers\(|supabase\/server/);
   assert.match(read("lib/supabase/public.ts"), /persistSession: false/);
 });
-check("Public menu uses a bounded 60s server cache", () => {
+check("Public menu uses a bounded 300s server cache", () => {
   assert.match(menu, /unstable_cache\(/);
-  assert.match(menu, /revalidate: 60, tags: \["fce-public-site-menu"\]/);
+  assert.match(menu, /revalidate: 300, tags: \["fce-public-site-menu"\]/);
   assert.match(menu, /cache\(loadPublicSiteMenu\)/);
 });
 check("Public menu retrieves only needed display columns", () => {
@@ -67,9 +67,9 @@ check("Every menu-changing server action invalidates the public menu tag", () =>
 check("Menu mutations are admin-protected before tag invalidation", () => {
   assert.equal((actions.match(/await requireAdmin\(\)/g) || []).length, 7);
 });
-check("Footer counters are cached for 60 seconds", () => {
+check("Footer counters are cached for 300 seconds", () => {
   assert.match(footer, /unstable_cache\(async \(\): Promise<VisitCounts \| null>/);
-  assert.match(footer, /\["fce-public-visit-counts-v1"\], \{ revalidate: 60 \}/);
+  assert.match(footer, /\["fce-public-visit-counts-v1"\], \{ revalidate: 300 \}/);
 });
 check("Footer counters remain public and not session-specific", () => {
   assert.match(footer, /const supabase = createPublicClient\(\)/);
@@ -124,9 +124,9 @@ check("Homepage preserves safe hero and section fallbacks", () => {
   assert.match(home, /const heroCanvas = repairHomepageCanvas/);
 });
 check("Stability contracts survive new monitoring migration", () => {
-  assert.match(read("STEP-2.30.33.txt"), /SQL-МИГРАЦИИ: ДА, 084_fan_notifications\.sql/);
+  assert.match(read("STEP-2.30.34.txt"), /SQL-МИГРАЦИИ: ДА, 084_fan_notifications\.sql/);
   assert.equal(fs.readdirSync(path.join(root,"database")).filter(n => /^078_/.test(n)).length, 1);
 });
 const passed = checks.filter(Boolean).length;
-console.log(`\nPerformance & Stability v2.30.33: ${passed}/${checks.length} source contracts passed (not a speed benchmark).`);
+console.log(`\nPerformance & Stability v2.30.34: ${passed}/${checks.length} source contracts passed (not a speed benchmark).`);
 if (passed !== checks.length) process.exitCode = 1;

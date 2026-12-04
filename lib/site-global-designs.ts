@@ -10,7 +10,7 @@ type GlobalDesignConfigs = Partial<Record<GlobalDesignKey, unknown>>;
  * React cache deduplicates RootLayout/Header/Footer reads within a render;
  * Next's tagged data cache avoids the same fetch across nearby page requests.
  * The publish Server Action immediately invalidates the tag, so the editor
- * sees a newly published design without waiting for the 30-second TTL.
+ * sees a newly published design without waiting for the five-minute TTL.
  */
 const loadGlobalDesignConfigs = unstable_cache(async (): Promise<GlobalDesignConfigs> => {
   const supabase = createPublicClient();
@@ -27,6 +27,6 @@ const loadGlobalDesignConfigs = unstable_cache(async (): Promise<GlobalDesignCon
     }
   }
   return configs;
-}, ["fce-public-global-designs-v1"], { revalidate: 30, tags: ["fce-public-global-designs"] });
+}, ["fce-public-global-designs-v1"], { revalidate: 300, tags: ["fce-public-global-designs"] });
 
 export const getGlobalDesignConfigs = cache(loadGlobalDesignConfigs);
