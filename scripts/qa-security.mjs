@@ -62,7 +62,9 @@ run("Admin role and analytics gated by verified account", () => {
   assert.match(editorial, /supabase\.auth\.getClaims\(\)/);
   assert.match(editorial, /export async function requireAdmin\(\)/);
   assert.match(read("app/admin/users/actions.ts"), /await requireAdmin\(\)/);
-  assert.match(read("app/admin/site-analytics/page.tsx"), /await requireEditor\(\)/);
+  const analytics = read("app/admin/site-analytics/page.tsx");
+  assert.match(analytics, /await requireAdmin\(\)/);
+  assert.ok(analytics.indexOf("await requireAdmin()") < analytics.indexOf("const loadHourly"), "Admin authorization must run before cached analytics are read");
 });
 run("Legacy visit endpoints remain inaccessible directly", () => {
   const previous = read("database/065_retire_legacy_analytics_rpc.sql");
