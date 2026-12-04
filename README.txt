@@ -1,6 +1,6 @@
-FC EDINEȚ — FULL SOURCE v2.30.36
+FC EDINEȚ — FULL SOURCE v2.30.38
 
-Полный проект. Инструкция: STEP-2.30.36.txt.
+Полный проект. Инструкция: STEP-2.30.38.txt.
 Node.js 22, npm ci, npm run deploy:check.
 Публикация: DEPLOY_FC_EDINET.bat из корня проекта.
 Сохрани свой .env.local перед обновлением. Секреты в архив не входят.

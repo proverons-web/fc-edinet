@@ -2128,6 +2128,7 @@ main:not(.adminPage) :where(.container,.pageHeroContent,.proSectionInner,.newsEd
 @media(max-width:720px){.siteAnalyticsIntro{align-items:flex-start}.analyticsPeriodTabs{justify-content:flex-start}.analyticsKpiGrid{grid-template-columns:1fr 1fr}.analyticsKpi{min-height:108px;padding:14px}.analyticsKpi strong{font-size:31px}.analyticsPanel{padding:14px}.analyticsPanel>header{align-items:flex-start;flex-direction:column}.analyticsChart{height:210px}.footerVisitorCounter{align-self:flex-end}}
 @media(max-width:460px){.analyticsKpiGrid{grid-template-columns:1fr}.analyticsPeriodTabs a{flex:1;text-align:center}}
 
+
 /* v2.14.1 — Analytics UI polish */
 .analyticsSubtle{display:block;margin-top:5px;color:#91a0af;font-size:10px;font-weight:600;line-height:1.4;text-transform:none}
 .analyticsTrafficPanel .analyticsChart{display:grid;grid-template-columns:repeat(var(--chart-days),minmax(0,1fr));align-items:end;gap:clamp(5px,1vw,14px);width:100%;min-width:0;height:225px;padding:18px 8px 0;border-top:1px solid #edf2f7}
